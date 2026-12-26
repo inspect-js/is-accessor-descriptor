@@ -184,4 +184,94 @@ test('isAccessorDescriptor', function (t) {
 
 		st.end();
 	});
+
+	t.test('inherited properties', { skip: !hasPropertyDescriptors }, function (st) {
+		var Parent = function () {};
+		Object.defineProperty(Parent.prototype, 'x', { get: noop });
+		Object.defineProperty(Parent.prototype, 'shadowed', { get: noop });
+		Parent.prototype.data = 1;
+		var Child = function () {};
+		Child.prototype = Object.create(Parent.prototype, {
+			constructor: { value: Child },
+			shadowed: { value: 1 }
+		});
+
+		var child = new Child();
+		st.equal(isAccessorDescriptor(child, 'x'), true, 'an accessor property on a grandparent prototype is an accessor descriptor');
+		st.equal(isAccessorDescriptor(child, 'x', false), false, 'checkProto:false skips the entire prototype chain');
+		st.equal(isAccessorDescriptor(child, 'data'), false, 'an inherited data property is not an accessor descriptor');
+		st.equal(isAccessorDescriptor(child, 'shadowed'), false, 'an accessor property shadowed by a data property is not an accessor descriptor');
+		st.equal(isAccessorDescriptor(child, 'missing'), false, 'a property missing from the entire chain is not an accessor descriptor');
+
+		var parent = Object.defineProperty({}, 'x', { get: noop });
+		st.equal(isAccessorDescriptor(Object.create(parent), 'x'), true, 'an accessor property inherited via Object.create is an accessor descriptor');
+
+		st.equal(
+			isAccessorDescriptor({ constructor: Parent }, 'x'),
+			false,
+			'an accessor property on an unrelated constructor.prototype is not an accessor descriptor'
+		);
+
+		st.end();
+	});
+
+	t.test('missing constructors', { skip: !hasPropertyDescriptors }, function (st) {
+		st.equal(isAccessorDescriptor(Object.create(null), 'x'), false, 'a missing key on a null-prototype object returns false');
+		st.equal(isAccessorDescriptor({ constructor: null }, 'x'), false, 'a missing key on an object with a null constructor returns false');
+
+		st.end();
+	});
+
+	t.test('hostile prototype chains', { skip: typeof Proxy !== 'function' }, function (st) {
+		var throwing = new Proxy({}, {
+			getPrototypeOf: function () { throw new Error('getPrototypeOf'); }
+		});
+		st.equal(isAccessorDescriptor(throwing, 'x'), false, 'a throwing getPrototypeOf trap returns false');
+
+		var cyclic = new Proxy({}, {
+			getPrototypeOf: function () { return cyclic; }
+		});
+		st.equal(isAccessorDescriptor(cyclic, 'x'), false, 'a proxy that is its own prototype terminates');
+
+		var handler = {
+			getPrototypeOf: function () { return new Proxy({}, handler); }
+		};
+		st.equal(isAccessorDescriptor(new Proxy({}, handler), 'x'), false, 'an endless prototype chain terminates');
+
+		st.end();
+	});
+
+	t.test('engines lacking getOwnPropertyDescriptor and getPrototypeOf', function (st) {
+		var indexPath = require.resolve('../');
+		var paths = [require.resolve('gopd'), require.resolve('get-proto')];
+		var originals = [];
+		for (var i = 0; i < paths.length; i += 1) {
+			require(paths[i]); // eslint-disable-line global-require
+			originals[i] = require.cache[paths[i]].exports;
+			require.cache[paths[i]].exports = null;
+		}
+		delete require.cache[indexPath];
+		var fallback;
+		try {
+			fallback = require('../'); // eslint-disable-line global-require
+		} finally {
+			for (var j = 0; j < paths.length; j += 1) {
+				require.cache[paths[j]].exports = originals[j];
+			}
+			delete require.cache[indexPath];
+		}
+
+		var Foo = function () {};
+		Foo.prototype.x = 1;
+		var obj = new Foo();
+		obj.own = 1;
+
+		st.equal(fallback(obj, 'own'), true, 'an own property is assumed to be an accessor descriptor');
+		st.equal(fallback(obj, 'x'), true, 'a property on the constructor.prototype is assumed to be an accessor descriptor');
+		st.equal(fallback(obj, 'x', false), false, 'checkProto:false skips the prototype lookup');
+		st.equal(fallback(obj, 'missing'), false, 'a missing property is not an accessor descriptor');
+		st.equal(fallback({ constructor: null }, 'x'), false, 'a missing constructor returns false');
+
+		st.end();
+	});
 });

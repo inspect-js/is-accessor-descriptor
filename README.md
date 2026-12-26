@@ -31,6 +31,16 @@ const bar = Object.getOwnPropertyDescriptor(obj, 'bar');
 assert.equal(false, isAccessorDescriptor(bar));
 ```
 
+Inherited properties, from anywhere on the prototype chain, are included. Pass `false` as the third argument to only check own properties.
+
+```js
+const parent = { get foo() {} };
+const child = Object.create(parent);
+
+assert.equal(true, isAccessorDescriptor(child, 'foo'));
+assert.equal(false, isAccessorDescriptor(child, 'foo', false));
+```
+
 ### Related projects
 
 You might also be interested in these projects:

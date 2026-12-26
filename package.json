@@ -54,6 +54,7 @@
 		"Jordan Harband <ljharb@gmail.com>"
 	],
 	"dependencies": {
+		"get-proto": "^1.0.1",
 		"gopd": "^1.2.0",
 		"hasown": "^2.0.4"
 	},
