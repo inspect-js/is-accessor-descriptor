@@ -1,4 +1,5 @@
 import ljharbConfig from '@ljharb/eslint-config/flat';
+import latest from '@ljharb/eslint-config/flat/node/latest';
 
 export default [
 	...ljharbConfig,
@@ -17,4 +18,8 @@ export default [
 			'max-lines-per-function': 'warn',
 		},
 	},
+	...latest.map((x) => ({
+		files: ['README.md/**'],
+		...x,
+	})),
 ];
