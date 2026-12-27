@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.0.7](https://github.com/inspect-js/is-accessor-descriptor/compare/v3.0.6...v3.0.7) - 2026-12-26
+
+### Commits
+
+- [Fix] walk the actual prototype chain, instead of `constructor.prototype` [`d8558e7`](https://github.com/inspect-js/is-accessor-descriptor/commit/d8558e7d3d1a7f963c1d2d903abff2a441371ab0)
+- [actions] update workflows [`c7a3d44`](https://github.com/inspect-js/is-accessor-descriptor/commit/c7a3d443a54cb4a9760783536de70d829b4207ca)
+- [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog`, `eslint`, `evalmd`, `npmignore`, `safe-publish-latest`, `tape` [`161f06f`](https://github.com/inspect-js/is-accessor-descriptor/commit/161f06fa32b6062b573561f6fc2124e4a6f0aa04)
+
 ## [v3.0.6](https://github.com/inspect-js/is-accessor-descriptor/compare/v3.0.5...v3.0.6) - 2026-07-12
 
 ### Commits
@@ -20,14 +28,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog` [`2a1e188`](https://github.com/inspect-js/is-accessor-descriptor/commit/2a1e1887f00a09bb454c92bea2edac54679c0e05)
 - [Deps] update `gopd`, `hasown` [`eec0795`](https://github.com/inspect-js/is-accessor-descriptor/commit/eec0795258bc049f5d59d4667e931ca38a3507fa)
 - [Dev Deps] update `eslint` [`1cca4ca`](https://github.com/inspect-js/is-accessor-descriptor/commit/1cca4ca4eb3bae23ba28cb025dde4bb105c6d43b)
-- [Deps] update `hasown` [`a934982`](https://github.com/inspect-js/is-accessor-descriptor/commit/a934982d74e3683159f066626404de8634489b9d)
-- Merge tag 'v1.0.2' [`8bc3726`](https://github.com/inspect-js/is-accessor-descriptor/commit/8bc3726547ec00aca4022f69a75f0d1b362b671f)
 - [meta] use `npm audit` instead of `aud` [`3f32351`](https://github.com/inspect-js/is-accessor-descriptor/commit/3f323515d49205509739fc0e4f2fd16043991564)
 - [meta] use `npm audit` instead of `aud` [`e0a9ccc`](https://github.com/inspect-js/is-accessor-descriptor/commit/e0a9ccc56668ace17d5347e1b67240033aeb50fa)
+- [Deps] update `hasown` [`a934982`](https://github.com/inspect-js/is-accessor-descriptor/commit/a934982d74e3683159f066626404de8634489b9d)
 - [Deps] update `hasown` [`b9870eb`](https://github.com/inspect-js/is-accessor-descriptor/commit/b9870eb2bdc9249ed7d717fb2b88a795d1a09e02)
 - [Deps] update `hasown` [`ff8ba09`](https://github.com/inspect-js/is-accessor-descriptor/commit/ff8ba092cb149020c9f231d7b7892dceb6e44165)
 - [meta] lower engines.node threshold [`4293ff7`](https://github.com/inspect-js/is-accessor-descriptor/commit/4293ff7bb43e68d39a4b831979eaf3a54ca7f4f8)
 - [readme] replace runkit CI badge with shields.io check-runs badge [`40b56ee`](https://github.com/inspect-js/is-accessor-descriptor/commit/40b56ee97ff4bd05255d5907c91f1a7aaca07fe2)
+- Merge tag 'v1.0.2' [`8bc3726`](https://github.com/inspect-js/is-accessor-descriptor/commit/8bc3726547ec00aca4022f69a75f0d1b362b671f)
 
 ## [v3.0.5](https://github.com/inspect-js/is-accessor-descriptor/compare/v3.0.4...v3.0.5) - 2023-10-27
 
@@ -39,7 +47,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Commits
 
-- Merge tag v0.1.7, v1.0.1 [`a5ae905`](https://github.com/inspect-js/is-accessor-descriptor/commit/a5ae9058400afa44a5e8cf9af85c096425a53128)
 - [eslint] actually use eslint [`d0b9c94`](https://github.com/inspect-js/is-accessor-descriptor/commit/d0b9c94c669a8c2939566fc805e97e0a517ea1db)
 - [eslint] actually use eslint [`a05c057`](https://github.com/inspect-js/is-accessor-descriptor/commit/a05c0576662de977798bcba0ffa037a1ffdb9f68)
 - [meta] update package.json, etc from main [`c4fab21`](https://github.com/inspect-js/is-accessor-descriptor/commit/c4fab216ad2f011daf45e35323f1d8a872041e63)
@@ -68,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [Tests] move tests to test dir [`5d70880`](https://github.com/inspect-js/is-accessor-descriptor/commit/5d70880ae2256d1f5927dab02c0bf8fe78cafef3)
 - [Dev Deps] add missing `npmignore` [`97ce4bc`](https://github.com/inspect-js/is-accessor-descriptor/commit/97ce4bca878e775672e3d7349906bd7fc7db5f24)
 - [Robustness] use a null object just in case [`675af5b`](https://github.com/inspect-js/is-accessor-descriptor/commit/675af5b191ebe9e18fb65c0aecb2a5ae65a535e0)
+- Merge tag v0.1.7, v1.0.1 [`a5ae905`](https://github.com/inspect-js/is-accessor-descriptor/commit/a5ae9058400afa44a5e8cf9af85c096425a53128)
 
 ## [v3.0.3](https://github.com/inspect-js/is-accessor-descriptor/compare/v3.0.2...v3.0.3) - 2023-10-25
 
